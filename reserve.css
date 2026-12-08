@@ -1,0 +1,407 @@
+/* =========================================================
+   おもちゃばこ：来店予約・おといあわせフォーム（reserve.html 専用）
+   トークンは DESIGN.md の YAML の値をそのまま使用
+   セクションの主役色：midori ／ アクセント：midori・aka・kiiro の3色
+   ========================================================= */
+
+:root {
+  /* colors */
+  --cream: #FFFAF1;
+  --paper: #FFFFFF;
+  --ink: #3E3A34;
+  --ink-sub: #7A7267;
+  --aka: #FF6B6B;
+  --aka-deep: #E5484D;
+  --aka-soft: #FFE4E4;
+  --ao-deep: #2F7FE0;          /* フォーカスリング・フォーカス枠専用 */
+  --kiiro: #FFC93D;
+  --midori: #6BCB77;
+  --midori-deep: #3FA34D;
+  --midori-soft: #E4F6E7;
+  --ink-12: rgba(62, 58, 52, 0.12);
+  --ink-20: rgba(62, 58, 52, 0.20);
+
+  /* typography */
+  --font-stack: 'Fredoka', 'Zen Maru Gothic', sans-serif;
+
+  /* radius */
+  --r-xs: 8px;
+  --r-input: 16px;
+  --r-card: 24px;
+  --r-lg: 32px;
+  --r-pill: 999px;
+
+  /* spacing */
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --section-y: 96px;
+  --section-y-mobile: 64px;
+  --page-padding: 20px;
+  --text-max: 680px;
+
+  /* motion */
+  --hover-duration: 160ms;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  /* body（スマホ） */
+  font-family: var(--font-stack);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--ao-deep);
+  outline-offset: 3px;
+}
+
+/* ---------- section ---------- */
+.reserve {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  background: var(--midori-soft);
+  padding: var(--section-y-mobile) var(--page-padding);
+}
+
+.reserve__inner {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* ---------- heading（§7.2：アイコン＋クレヨン波線・主役色 midori） ---------- */
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-5);
+  /* h2（スマホ） */
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+}
+
+.heading__icon { flex: none; width: 40px; height: 40px; }
+
+.heading__text {
+  min-width: 0;
+  word-break: keep-all;          /* 狭い幅では「・」の後ろで折り返す（アイコンは左のまま） */
+  overflow-wrap: anywhere;
+  padding-bottom: 14px;
+  background: no-repeat left bottom / 100% 12px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M3 6 Q 10.5 0 18 6 T 33 6 T 48 6 T 63 6 T 78 6 T 93 6 T 108 6 T 117 6' fill='none' stroke='%236BCB77' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.reserve__lead,
+.done__text {
+  word-break: keep-all;          /* ひらがなの語の途中で折り返さない */
+  overflow-wrap: anywhere;
+}
+
+.reserve__lead {
+  max-width: var(--text-max);
+  margin: 0 0 var(--s-6);
+}
+
+/* ---------- form panel（§7.8） ---------- */
+.form-panel {
+  display: grid;
+  gap: var(--s-5);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-lg);
+  box-shadow: 0 4px 0 var(--ink);
+  padding: var(--s-5);
+}
+
+.field-row {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.field { min-width: 0; }
+
+.field__label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  min-height: 28px;              /* 「ひっす」の有無で高さがずれないように */
+  margin-bottom: var(--s-2);
+  /* label */
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+}
+
+.field__icon { flex: none; width: 24px; height: 24px; }
+
+/* 必須バッジ「ひっす」：aka-soft 地＋ink 文字・ピル（caption 13px・700） */
+.req {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  background: var(--aka-soft);
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+}
+
+/* 入力欄：高さ56px・角丸16px・3px ink-20 枠・17px・左右20px */
+.field__control {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  padding: 0 20px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 3px solid var(--ink-20);
+  border-radius: var(--r-input);
+  font-family: var(--font-stack);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: border-color var(--hover-duration) ease;
+}
+
+.field__control::placeholder { color: var(--ink-sub); opacity: 1; }
+
+.field__control:focus {
+  border-color: var(--ao-deep);
+  outline: 3px solid var(--ao-deep);
+  outline-offset: 3px;
+}
+
+/* 数字（日にち・人数）は Fredoka 600 + tabular-nums */
+.field__control--num {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.field__control--area {
+  height: auto;
+  min-height: 140px;
+  padding: 14px 20px;
+  line-height: 1.8;
+  resize: vertical;
+}
+
+.field__control--select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 52px;
+  cursor: pointer;
+  background: var(--paper) no-repeat right 20px center / 16px 12px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Cpath d='M3 3 H13 L8 9 Z' fill='%233E3A34' stroke='%233E3A34' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+input[type="date"].field__control { line-height: 50px; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; }
+
+/* エラー：aka-deep の文字（14px以上）＋枠を aka-deep に */
+.field.is-error .field__control { border-color: var(--aka-deep); }
+
+.field__error {
+  margin: var(--s-2) 0 0;
+  color: var(--aka-deep);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+.field__error:empty { margin: 0; }
+
+.form-panel__actions {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--s-2);
+}
+
+/* ---------- buttons（§7.1） ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 56px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: var(--r-pill);
+  font: 900 18px/1 var(--font-stack);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  --shadow-color: var(--ink-12);
+  box-shadow: 0 4px 0 var(--shadow-color);
+  transition: transform var(--hover-duration) ease, box-shadow var(--hover-duration) ease;
+}
+
+.btn:hover  { transform: translateY(-2px); box-shadow: 0 6px 0 var(--shadow-color); }
+.btn:active { transform: translateY(3px);  box-shadow: 0 1px 0 var(--shadow-color); }
+
+.btn--primary   { background: var(--aka-deep); color: var(--paper); }
+.btn--secondary { background: var(--paper); color: var(--ink); border: 3px solid var(--ink); --shadow-color: var(--ink); }
+
+/* スマホでは送信ボタンを幅100% */
+.btn--submit { width: 100%; }
+
+/* ---------- done card（送信完了） ---------- */
+.done {
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: var(--r-card);
+  box-shadow: 0 4px 0 var(--ink);
+  padding: var(--s-6) var(--s-5);
+  text-align: center;
+  animation: done-pop 320ms ease-out both;
+}
+
+@keyframes done-pop {
+  0%   { opacity: 0; transform: translateY(12px) scale(.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.done__art {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--s-4);
+  margin-bottom: var(--s-4);
+}
+
+.done__star    { transform: rotate(-6deg); }
+.done__balloon { transform: rotate(5deg); }
+
+.done__title {
+  margin: 0 0 var(--s-3);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+}
+
+.done__title:focus,
+.done__title:focus-visible { outline: none; }   /* 読み上げ位置を移すためのフォーカス。押せる要素ではないので枠は出さない */
+
+.done__text { margin: 0 0 var(--s-5); }
+
+.done__list {
+  max-width: 420px;
+  margin: 0 auto var(--s-6);
+  padding: var(--s-2) var(--s-5);
+  background: var(--midori-soft);
+  border-radius: var(--r-card);
+  text-align: left;
+}
+
+.done__row {
+  display: flex;
+  flex-wrap: wrap;               /* 狭い幅では値を次の行の右に回す */
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: var(--s-4);
+  padding: var(--s-3) 0;
+}
+
+.done__row + .done__row { border-top: 3px dashed var(--ink-20); }
+
+.done__list dt { font-weight: 700; white-space: nowrap; }
+
+.done__list dd {
+  margin: 0 0 0 auto;
+  white-space: nowrap;
+  font-weight: 700;
+  text-align: right;
+}
+
+.num {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- motifs（§6.3：左右の余白だけ・最大5個・±6度・3〜4秒） ---------- */
+.motif {
+  display: none;
+  position: absolute;
+  pointer-events: none;
+  --tilt: -4deg;
+  transform: rotate(var(--tilt));
+  animation: toy-float 3.5s ease-in-out infinite;
+}
+
+@keyframes toy-float {
+  0%, 100% { transform: translateY(0)    rotate(var(--tilt)); }
+  50%      { transform: translateY(-8px) rotate(var(--tilt)); }
+}
+
+.reserve__m1 { top: 120px;  left: 6%;  width: 110px; height: 110px; }
+.reserve__m2 { top: 360px;  right: 6%; width: 72px;  height: 72px;  animation-duration: 3s; animation-delay: -1s; }
+.reserve__m3 { top: 620px;  left: 8%;  width: 72px;  height: 84px;  animation-duration: 4s; animation-delay: -2s; }
+.reserve__m4 { top: 860px;  right: 8%; width: 48px;  height: 48px;  animation-delay: -1.5s; }
+
+/* ---------- 640px 以上 ---------- */
+@media (min-width: 640px) {
+  body { font-size: 17px; }
+
+  .form-panel { padding: var(--s-6); }
+
+  .field-row { grid-template-columns: 1fr 1fr; }
+
+  .btn--submit { width: auto; min-width: 240px; }
+
+  .done { padding: var(--s-7) var(--s-6); }
+}
+
+/* ---------- 960px 以上 ---------- */
+@media (min-width: 960px) {
+  .reserve { padding: var(--section-y) var(--page-padding); }
+
+  .heading    { font-size: 32px; }
+  .done__title { font-size: 32px; }
+}
+
+/* ---------- 1200px 以上：左右の余白にモチーフを置く ---------- */
+@media (min-width: 1200px) {
+  .motif { display: block; }
+}
+
+/* ---------- reduced motion：揺れ・浮き沈み・登場アニメーションを全停止 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .btn:hover,
+  .btn:active {
+    transform: none;
+    box-shadow: 0 4px 0 var(--shadow-color);
+  }
+}

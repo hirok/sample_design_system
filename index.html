@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>こどもの工作アトリエ ぺたぺた｜3〜8さいの工作・お絵かき教室</title>
+  <meta name="description" content="3〜8さい向けの工作・お絵かき教室「ぺたぺた」。保護者といっしょに参加できる1回完結の体験ワークショップを受けつけています。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 共通シンボル（インラインSVG） -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="s-block" viewBox="0 0 64 64">
+    <path d="M12 20 L20 12 H54 V44 L46 52 H12 Z" fill="var(--side)" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="12" y="20" width="34" height="32" rx="6" fill="var(--front)" stroke="#3E3A34" stroke-width="3"/>
+  </symbol>
+  <symbol id="s-star" viewBox="0 0 64 64">
+    <path d="M32 7 L39 23 L56 24.5 L43 36 L47 53 L32 44 L17 53 L21 36 L8 24.5 L25 23 Z" fill="var(--fill, #FFC93D)" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="s-crayon" viewBox="0 0 64 64">
+    <g transform="rotate(-40 32 32)">
+      <path d="M8 26 H44 V38 H8 Q4 32 8 26 Z" fill="var(--body)" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M44 26 L58 31 Q60 32 58 33 L44 38 Z" fill="var(--tip)" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M18 26 V38 M34 26 V38" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+  <symbol id="s-balloon" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="24" rx="16" ry="19" fill="#FF6B6B" stroke="#3E3A34" stroke-width="3"/>
+    <path d="M29 44 L32 42 L35 44 Z" fill="#E5484D" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M32 45 Q27 52 32 56 Q36 60 32 63" fill="none" stroke="#3E3A34" stroke-width="3" stroke-linecap="round"/>
+    <path d="M23 18 Q24 12 29 10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="s-teddy" viewBox="0 0 64 64">
+    <circle cx="16" cy="18" r="8" fill="#FFC93D" stroke="#3E3A34" stroke-width="3"/>
+    <circle cx="48" cy="18" r="8" fill="#FFC93D" stroke="#3E3A34" stroke-width="3"/>
+    <circle cx="32" cy="36" r="22" fill="#FFC93D" stroke="#3E3A34" stroke-width="3"/>
+    <ellipse cx="32" cy="43" rx="9" ry="7" fill="#FFF5DC" stroke="#3E3A34" stroke-width="3"/>
+    <circle cx="24" cy="32" r="2.5" fill="#3E3A34"/><circle cx="40" cy="32" r="2.5" fill="#3E3A34"/>
+    <path d="M29 44 Q32 47 35 44" fill="none" stroke="#3E3A34" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="s-ball" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="24" fill="#4D96FF"/>
+    <path d="M32 8 C20 18 20 46 32 56 C26 46 26 18 32 8 Z" fill="#FFC93D"/>
+    <path d="M32 8 C44 18 44 46 32 56 C38 46 38 18 32 8 Z" fill="#FF6B6B"/>
+    <circle cx="32" cy="32" r="24" fill="none" stroke="#3E3A34" stroke-width="3"/>
+    <path d="M19 22 Q22 16 28 14" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="s-train" viewBox="0 0 64 64">
+    <rect x="8" y="16" width="48" height="30" rx="12" fill="#4D96FF" stroke="#3E3A34" stroke-width="3"/>
+    <rect x="15" y="22" width="14" height="11" rx="4" fill="#FFFFFF" stroke="#3E3A34" stroke-width="3"/>
+    <rect x="35" y="22" width="14" height="11" rx="4" fill="#FFFFFF" stroke="#3E3A34" stroke-width="3"/>
+    <circle cx="20" cy="49" r="6" fill="var(--wheel, #FFC93D)" stroke="#3E3A34" stroke-width="3"/>
+    <circle cx="44" cy="49" r="6" fill="var(--wheel, #FFC93D)" stroke="#3E3A34" stroke-width="3"/>
+  </symbol>
+  <symbol id="s-bubble" viewBox="0 0 64 64">
+    <circle cx="26" cy="30" r="18" fill="#DFECFF" fill-opacity="0.6" stroke="#4D96FF" stroke-width="3"/>
+    <path d="M15 24 Q17 17 24 15" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="50" cy="16" r="8" fill="#DFECFF" fill-opacity="0.6" stroke="#4D96FF" stroke-width="3"/>
+    <circle cx="48" cy="48" r="5" fill="#DFECFF" fill-opacity="0.6" stroke="#4D96FF" stroke-width="3"/>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">本文へスキップ</a>
+
+<!-- 1. ヘッダー -->
+<header class="header">
+  <div class="container header__inner">
+    <a class="logo" href="#top" aria-label="こどもの工作アトリエ ぺたぺた トップへ">
+      <span class="logo__blocks">
+        <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false" style="--side:#E5484D;--front:#FF6B6B"><use href="#s-block"/><text x="29" y="45" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#3E3A34">A</text></svg>
+        <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false" style="--side:#2F7FE0;--front:#4D96FF"><use href="#s-block"/><text x="29" y="45" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#3E3A34">R</text></svg>
+        <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false" style="--side:#FFC93D;--front:#FFF5DC"><use href="#s-block"/><text x="29" y="45" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#3E3A34">T</text></svg>
+      </span>
+      <span class="logo__text">ぺたぺた</span>
+    </a>
+
+    <nav class="nav" aria-label="ページ内メニュー">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="メニューをひらく">
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+          <rect x="3" y="4" width="18" height="4" rx="2" fill="#3E3A34"/>
+          <rect x="3" y="10" width="18" height="4" rx="2" fill="#3E3A34"/>
+          <rect x="3" y="16" width="18" height="4" rx="2" fill="#3E3A34"/>
+        </svg>
+      </button>
+      <ul class="nav__list" id="nav-list">
+        <li><a href="#features">とくちょう</a></li>
+        <li><a href="#works">つくれるもの</a></li>
+        <li><a href="#schedule">スケジュール</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+      </ul>
+    </nav>
+
+    <a class="btn btn--primary header__cta" href="#reserve">予約する</a>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 24 C 240 0, 480 48, 720 24 S 1200 0, 1440 24 V48 H0 Z" fill="#FFE4E4"/></svg>
+</header>
+
+<main id="main">
+
+  <!-- 2. ヒーロー（主役色 aka） -->
+  <section class="sec sec--aka hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <span class="sticker sticker--tilt-l hero__sticker">
+        <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-star"/></svg>
+        1回完結
+      </span>
+      <h1 class="display" id="hero-title">つくるって、<br>たのしい！</h1>
+      <p class="lead">ぺたぺたは、<span class="num">3</span>〜<span class="num">8</span>さいのための工作・お絵かきアトリエです。はって、ぬって、くっつけて。ちいさな「できた！」を、毎回いっしょに見つけます。おうちの方といっしょに参加できる体験ワークショップもあります。</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#reserve">体験を予約する</a>
+        <a class="btn btn--secondary" href="#schedule">スケジュールを見る</a>
+      </div>
+    </div>
+
+    <!-- 装飾モチーフ（4個） -->
+    <svg class="motif hero__m1 motif--d1" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:-5deg;--side:#E5484D;--front:#FF6B6B"><use href="#s-block"/><text x="29" y="45" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#3E3A34">P</text></svg>
+    <svg class="motif hero__m2 motif--d2" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:4deg"><use href="#s-star"/></svg>
+    <svg class="motif hero__m3 motif--d3" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:-3deg;--body:#6BCB77;--tip:#3FA34D"><use href="#s-crayon"/></svg>
+    <svg class="motif hero__m4 motif--d4" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:5deg"><use href="#s-balloon"/></svg>
+
+    <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 24 C 240 0, 480 48, 720 24 S 1200 0, 1440 24 V48 H0 Z" fill="#E4F6E7"/></svg>
+  </section>
+
+  <!-- 3. アトリエの特徴（主役色 midori） -->
+  <section class="sec sec--midori" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <h2 class="heading heading--wave" id="features-title">
+        <svg class="heading__icon" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false" style="--body:#6BCB77;--tip:#3FA34D"><use href="#s-crayon"/></svg>
+        <span class="heading__text">ぺたぺたの とくちょう</span>
+      </h2>
+      <p class="sec__lead">はじめての工作でも、おうちの方が安心して送り出せるように。アトリエで大切にしている3つのことです。</p>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <svg class="feature-card__icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false" style="--body:#6BCB77;--tip:#3FA34D"><use href="#s-crayon"/></svg>
+          <h3 class="h3">手ぶらで だいじょうぶ</h3>
+          <p>紙・クレヨン・のり・ねんどなど、材料と道具はすべてアトリエで用意します。はさみは先の丸いこども用。よごれてもいいエプロンも貸し出しています。</p>
+        </article>
+        <article class="feature-card">
+          <svg class="feature-card__icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><use href="#s-teddy"/></svg>
+          <h3 class="h3">ちいさなクラス</h3>
+          <p>1クラスはこども<span class="num">6</span>人まで。先生<span class="num">2</span>人で、ひとりひとりのペースに合わせて声をかけます。「できない」が「やってみたい」に変わるまで待ちます。</p>
+        </article>
+        <article class="feature-card">
+          <svg class="feature-card__icon" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false"><use href="#s-train"/></svg>
+          <h3 class="h3">おやこで いっしょに</h3>
+          <p>土・日は、おうちの方といっしょに参加できる<span class="num">1</span>回完結のワークショップ。できた作品はその日に持ち帰れます。</p>
+        </article>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 24 C 240 0, 480 48, 720 24 S 1200 0, 1440 24 V48 H0 Z" fill="#FFF5DC"/></svg>
+  </section>
+
+  <!-- 4. 教室のようす・つくれるもの（主役色 kiiro） -->
+  <section class="sec sec--kiiro" id="works" aria-labelledby="works-title">
+    <div class="container">
+      <h2 class="heading heading--dot" id="works-title">
+        <svg class="heading__icon" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false"><use href="#s-star"/></svg>
+        <span class="heading__text">こんなものが つくれるよ</span>
+      </h2>
+      <p class="sec__lead">教室では、季節や行事に合わせてテーマが変わります。最近のクラスでつくった作品の一部をご紹介します。</p>
+
+      <div class="toy-grid">
+        <article class="toy-card">
+          <div class="toy-card__art" style="background:#FFE4E4">
+            <svg viewBox="0 0 120 90" width="150" height="112" aria-hidden="true" focusable="false">
+              <circle cx="60" cy="45" r="36" fill="#FFC93D" stroke="#3E3A34" stroke-width="3"/>
+              <circle cx="60" cy="45" r="24" fill="#FFFFFF" stroke="#3E3A34" stroke-width="3"/>
+              <circle cx="51" cy="41" r="3" fill="#3E3A34"/><circle cx="69" cy="41" r="3" fill="#3E3A34"/>
+              <ellipse cx="60" cy="49" rx="4" ry="3" fill="#FF6B6B" stroke="#3E3A34" stroke-width="3"/>
+              <path d="M54 55 Q60 60 66 55" fill="none" stroke="#3E3A34" stroke-width="3" stroke-linecap="round"/>
+              <path d="M34 24 Q38 17 45 14" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="sticker sticker--tilt-r toy-card__sticker" aria-label="料金 1回2,500円"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span aria-hidden="true"><span class="num">1</span>回 <span class="num">¥2,500</span></span></span>
+          </div>
+          <h3 class="h3">かみざらライオン</h3>
+          <span class="age-badge"><span class="num">3</span>さい〜</span>
+          <p class="small">紙皿にたてがみを貼って、お面にします。ちぎる・貼るだけなので、はじめての子にもぴったり。</p>
+        </article>
+
+        <article class="toy-card">
+          <div class="toy-card__art" style="background:#DFECFF">
+            <svg viewBox="0 0 120 90" width="150" height="112" aria-hidden="true" focusable="false">
+              <rect x="14" y="12" width="72" height="62" rx="10" fill="#FFFFFF" stroke="#3E3A34" stroke-width="3"/>
+              <circle cx="36" cy="34" r="9" fill="#FFC93D" stroke="#3E3A34" stroke-width="3"/>
+              <path d="M24 62 Q40 46 54 58 Q64 50 76 60" fill="none" stroke="#4D96FF" stroke-width="5" stroke-linecap="round"/>
+              <g transform="rotate(-40 92 56)">
+                <path d="M74 50 H102 V62 H74 Q70 56 74 50 Z" fill="#FF6B6B" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M102 50 L114 55 Q116 56 114 57 L102 62 Z" fill="#E5484D" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+              </g>
+            </svg>
+            <span class="sticker sticker--tilt-l toy-card__sticker" aria-label="料金 むりょう"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span aria-hidden="true">むりょう</span></span>
+          </div>
+          <h3 class="h3">クレヨンおえかき</h3>
+          <span class="age-badge"><span class="num">3</span>さい〜</span>
+          <p class="small">体験の日に、だれでも自由に使えるおえかきコーナー。大きな紙に、思いきり色をのせます。</p>
+        </article>
+
+        <article class="toy-card">
+          <div class="toy-card__art" style="background:#FFF5DC">
+            <svg viewBox="0 0 120 90" width="150" height="112" aria-hidden="true" focusable="false">
+              <path d="M28 40 L60 14 L92 40 Z" fill="#FF6B6B" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="32" y="38" width="56" height="40" rx="8" fill="#FFC93D" stroke="#3E3A34" stroke-width="3"/>
+              <rect x="40" y="48" width="14" height="12" rx="4" fill="#FFFFFF" stroke="#3E3A34" stroke-width="3"/>
+              <rect x="62" y="52" width="16" height="26" rx="6" fill="#4D96FF" stroke="#3E3A34" stroke-width="3"/>
+            </svg>
+            <span class="sticker sticker--tilt-r toy-card__sticker" aria-label="料金 親子で3,000円"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span aria-hidden="true">親子 <span class="num">¥3,000</span></span></span>
+          </div>
+          <h3 class="h3">ダンボールのおうち</h3>
+          <span class="age-badge"><span class="num">4</span>さい〜</span>
+          <p class="small">おうちの方といっしょに、ダンボールで小さな家を組み立てます。窓やドアのかざりつけは自由です。</p>
+        </article>
+
+        <article class="toy-card">
+          <div class="toy-card__art" style="background:#FFE4E4">
+            <svg viewBox="0 0 64 64" width="112" height="112" aria-hidden="true" focusable="false">
+              <path d="M26 50 Q32 62 38 50 Z" fill="#FFC93D" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M22 38 L12 48 L24 46 Z M42 38 L52 48 L40 46 Z" fill="#4D96FF" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M32 4 Q46 16 42 48 H22 Q18 16 32 4 Z" fill="#FFFFFF" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="32" cy="24" r="6" fill="#4D96FF" stroke="#3E3A34" stroke-width="3"/>
+            </svg>
+            <span class="sticker sticker--tilt-l toy-card__sticker" aria-label="料金 1回2,500円"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span aria-hidden="true"><span class="num">1</span>回 <span class="num">¥2,500</span></span></span>
+          </div>
+          <h3 class="h3">ペットボトルロケット</h3>
+          <span class="age-badge"><span class="num">6</span>さい〜</span>
+          <p class="small">ペットボトルに羽と窓をつけて、宇宙へ出発。どうしたらまっすぐ飛ぶか、みんなで考えます。</p>
+        </article>
+
+        <article class="toy-card">
+          <div class="toy-card__art" style="background:#DFECFF">
+            <svg viewBox="0 0 120 90" width="150" height="112" aria-hidden="true" focusable="false">
+              <path d="M20 16 H100" stroke="#3E3A34" stroke-width="4" stroke-linecap="round"/>
+              <path d="M32 16 V36 M60 16 V50 M88 16 V32" stroke="#3E3A34" stroke-width="3" stroke-linecap="round"/>
+              <g transform="translate(20 34) scale(.38)"><use href="#s-star" width="64" height="64"/></g>
+              <g transform="translate(46 46) scale(.44)" style="--fill:#FF6B6B"><use href="#s-star" width="64" height="64"/></g>
+              <g transform="translate(76 30) scale(.38)" style="--fill:#4D96FF"><use href="#s-star" width="64" height="64"/></g>
+            </svg>
+            <span class="sticker sticker--tilt-r toy-card__sticker" aria-label="料金 1回2,500円"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span aria-hidden="true"><span class="num">1</span>回 <span class="num">¥2,500</span></span></span>
+          </div>
+          <h3 class="h3">ほしのモビール</h3>
+          <span class="age-badge"><span class="num">5</span>さい〜</span>
+          <p class="small">色紙の星をつるして、ゆらゆら動くかざりに。バランスをとる工夫が、ちょっとした理科の体験になります。</p>
+        </article>
+
+        <article class="toy-card">
+          <div class="toy-card__art" style="background:#FFF5DC">
+            <svg viewBox="0 0 64 64" width="112" height="112" aria-hidden="true" focusable="false"><use href="#s-teddy"/></svg>
+            <span class="sticker sticker--tilt-l toy-card__sticker" aria-label="料金 親子で3,000円"><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-star"/></svg><span aria-hidden="true">親子 <span class="num">¥3,000</span></span></span>
+          </div>
+          <h3 class="h3">ねんどのくまさん</h3>
+          <span class="age-badge"><span class="num">3</span>さい〜</span>
+          <p class="small">かるいねんどを丸めて、くっつけて。乾くとかたまるので、おうちにかざれます。</p>
+        </article>
+      </div>
+      <p class="note">※料金は税込・材料費込みです。「親子」は、こども<span class="num">1</span>人とおうちの方<span class="num">1</span>人の料金です。</p>
+    </div>
+
+    <svg class="motif works__m1 motif--d2" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:-4deg"><use href="#s-ball"/></svg>
+
+    <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 24 C 240 0, 480 48, 720 24 S 1200 0, 1440 24 V48 H0 Z" fill="#DFECFF"/></svg>
+  </section>
+
+  <!-- 5. スケジュール（主役色 ao） -->
+  <section class="sec sec--ao" id="schedule" aria-labelledby="schedule-title">
+    <div class="container">
+      <h2 class="heading heading--wave" id="schedule-title">
+        <svg class="heading__icon" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false" style="--wheel:#2F7FE0"><use href="#s-train"/></svg>
+        <span class="heading__text">1週間のスケジュール</span>
+      </h2>
+      <p class="sec__lead">平日は年齢別のクラス、土・日はおうちの方と参加できるワークショップです。体験はどのクラスからでも申し込めます。</p>
+
+      <div class="schedule">
+        <table class="schedule__table">
+          <caption class="sr-only">曜日ごとのクラス一覧</caption>
+          <thead>
+            <tr>
+              <th scope="col">曜日</th>
+              <th scope="col">午前 <span class="num">10:00</span>〜<span class="num">11:30</span></th>
+              <th scope="col">午後 <span class="num">14:00</span>〜<span class="num">15:30</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="dot dot--midori" aria-hidden="true"></span>月よう</th>
+              <td data-label="午前"><span class="closed">おやすみ</span></td>
+              <td data-label="午後"><span class="closed">おやすみ</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="dot dot--midori" aria-hidden="true"></span>火よう</th>
+              <td data-label="午前"><span class="closed">―</span></td>
+              <td data-label="午後"><span class="tag tag--midori">おえかき</span><span class="age"><span class="num">3</span>〜<span class="num">5</span>さい</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="dot dot--midori" aria-hidden="true"></span>水よう</th>
+              <td data-label="午前"><span class="closed">―</span></td>
+              <td data-label="午後"><span class="tag tag--ao">こうさく</span><span class="age"><span class="num">6</span>〜<span class="num">8</span>さい</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="dot dot--midori" aria-hidden="true"></span>木よう</th>
+              <td data-label="午前"><span class="closed">―</span></td>
+              <td data-label="午後"><span class="tag tag--midori">おえかき</span><span class="age"><span class="num">6</span>〜<span class="num">8</span>さい</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="dot dot--midori" aria-hidden="true"></span>金よう</th>
+              <td data-label="午前"><span class="closed">―</span></td>
+              <td data-label="午後"><span class="tag tag--ao">こうさく</span><span class="age"><span class="num">3</span>〜<span class="num">5</span>さい</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="dot dot--ao" aria-hidden="true"></span>土よう</th>
+              <td data-label="午前"><span class="tag tag--aka">おやこ</span><span class="age">ワークショップ</span></td>
+              <td data-label="午後"><span class="tag tag--ao">こうさく</span><span class="age"><span class="num">3</span>〜<span class="num">8</span>さい</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="dot dot--aka" aria-hidden="true"></span>日よう</th>
+              <td data-label="午前"><span class="tag tag--aka">おやこ</span><span class="age">ワークショップ</span></td>
+              <td data-label="午後"><span class="tag tag--aka">おやこ</span><span class="age">ワークショップ</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">※祝日はおやすみです。ワークショップの内容は月ごとに変わります。</p>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 24 C 240 0, 480 48, 720 24 S 1200 0, 1440 24 V48 H0 Z" fill="#FFE4E4"/></svg>
+  </section>
+
+  <!-- 6. 保護者の声（主役色 aka） -->
+  <section class="sec sec--aka" id="voices" aria-labelledby="voices-title">
+    <div class="container">
+      <h2 class="heading heading--dot" id="voices-title">
+        <svg class="heading__icon" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false"><use href="#s-balloon"/></svg>
+        <span class="heading__text">おうちの方の声</span>
+      </h2>
+
+      <div class="voice-grid">
+        <figure class="voice voice--l">
+          <blockquote class="voice__bubble">
+            <span class="voice__quote" aria-hidden="true">“</span>
+            <p>人見知りで最初は私のそばを離れなかったのに、帰るころには先生に作品を見せに行っていました。家でも「今日はなにつくる？」と聞いてきます。</p>
+            <svg class="voice__tail" viewBox="0 0 36 26" aria-hidden="true" focusable="false">
+              <path d="M4 0 H30 C22 7 15 14 8 21 Q4 24.5 4.5 19 Q5 10 4 0 Z" fill="#FFFFFF"/>
+              <path d="M30 1.5 C22 7 15 14 8 21 Q4 24.5 4.5 19 Q5 10 4 1.5" fill="none" stroke="#3E3A34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </blockquote>
+          <figcaption class="voice__who">
+            <span class="voice__avatar" style="background:#FFF5DC"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><use href="#s-teddy"/></svg></span>
+            <span><span class="num">4</span>さいの子のママ</span>
+          </figcaption>
+        </figure>
+
+        <figure class="voice voice--r">
+          <blockquote class="voice__bubble">
+            <span class="voice__quote" aria-hidden="true">“</span>
+            <p>材料も片づけもおまかせできるので、家ではなかなかできない「思いきりよごす工作」ができるのがありがたいです。少人数なので目が行き届いていて安心です。</p>
+            <svg class="voice__tail" viewBox="0 0 36 26" aria-hidden="true" focusable="false">
+              <path d="M4 0 H30 C22 7 15 14 8 21 Q4 24.5 4.5 19 Q5 10 4 0 Z" fill="#FFFFFF"/>
+              <path d="M30 1.5 C22 7 15 14 8 21 Q4 24.5 4.5 19 Q5 10 4 1.5" fill="none" stroke="#3E3A34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </blockquote>
+          <figcaption class="voice__who">
+            <span class="voice__avatar" style="background:#FFF5DC"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false" style="--side:#E5484D;--front:#FF6B6B"><use href="#s-block"/></svg></span>
+            <span><span class="num">7</span>さいの子のパパ</span>
+          </figcaption>
+        </figure>
+
+        <figure class="voice voice--l">
+          <blockquote class="voice__bubble">
+            <span class="voice__quote" aria-hidden="true">“</span>
+            <p>週末のおやこワークショップに参加しました。<span class="num">1</span>回で完結するので気軽に申し込めて、私のほうが夢中になってしまいました。つくったお面は今も玄関にかざっています。</p>
+            <svg class="voice__tail" viewBox="0 0 36 26" aria-hidden="true" focusable="false">
+              <path d="M4 0 H30 C22 7 15 14 8 21 Q4 24.5 4.5 19 Q5 10 4 0 Z" fill="#FFFFFF"/>
+              <path d="M30 1.5 C22 7 15 14 8 21 Q4 24.5 4.5 19 Q5 10 4 1.5" fill="none" stroke="#3E3A34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </blockquote>
+          <figcaption class="voice__who">
+            <span class="voice__avatar" style="background:#FFF5DC"><svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false"><use href="#s-star"/></svg></span>
+            <span><span class="num">3</span>さいと<span class="num">6</span>さいのきょうだいの保護者</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <svg class="motif voices__m1 motif--d3" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:4deg"><use href="#s-balloon"/></svg>
+
+    <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 24 C 240 0, 480 48, 720 24 S 1200 0, 1440 24 V48 H0 Z" fill="#DFECFF"/></svg>
+  </section>
+
+  <!-- 7. よくある質問（主役色 ao） -->
+  <section class="sec sec--ao" id="faq" aria-labelledby="faq-title">
+    <div class="container container--text">
+      <h2 class="heading heading--wave" id="faq-title">
+        <svg class="heading__icon" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false"><use href="#s-bubble"/></svg>
+        <span class="heading__text">よくある質問</span>
+      </h2>
+
+      <div class="faq-list">
+        <div class="faq">
+          <h3 class="faq__q">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+              <span class="faq__mark faq__mark--q" aria-hidden="true">Q</span>
+              <span class="faq__text">はじめてでも参加できますか？</span>
+              <svg class="faq__star" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><path d="M32 7 L39 23 L56 24.5 L43 36 L47 53 L32 44 L17 53 L21 36 L8 24.5 L25 23 Z" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/></svg>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-a1" role="region" aria-labelledby="faq-q1">
+            <div class="faq__inner">
+              <span class="faq__mark faq__mark--a" aria-hidden="true">A</span>
+              <p>はい、だいじょうぶです。まずは<span class="num">1</span>回完結の体験ワークショップからどうぞ。はさみやのりの使い方から、先生がいっしょに進めます。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq">
+          <h3 class="faq__q">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+              <span class="faq__mark faq__mark--q" aria-hidden="true">Q</span>
+              <span class="faq__text">おうちの方は付きそいが必要ですか？</span>
+              <svg class="faq__star" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><path d="M32 7 L39 23 L56 24.5 L43 36 L47 53 L32 44 L17 53 L21 36 L8 24.5 L25 23 Z" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/></svg>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-a2" role="region" aria-labelledby="faq-q2">
+            <div class="faq__inner">
+              <span class="faq__mark faq__mark--a" aria-hidden="true">A</span>
+              <p>平日のクラスは、こどもだけで参加できます（教室内の見学スペースで待つこともできます）。土・日のおやこワークショップは、おうちの方もいっしょに参加します。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq">
+          <h3 class="faq__q">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+              <span class="faq__mark faq__mark--q" aria-hidden="true">Q</span>
+              <span class="faq__text">持ちものや服装は？</span>
+              <svg class="faq__star" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><path d="M32 7 L39 23 L56 24.5 L43 36 L47 53 L32 44 L17 53 L21 36 L8 24.5 L25 23 Z" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/></svg>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-a3" role="region" aria-labelledby="faq-q3">
+            <div class="faq__inner">
+              <span class="faq__mark faq__mark--a" aria-hidden="true">A</span>
+              <p>材料と道具はすべてこちらで用意します。絵の具を使う日もあるので、よごれてもいい服でお越しください。エプロンの貸し出しもあります。お水のボトルがあると安心です。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq">
+          <h3 class="faq__q">
+            <button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+              <span class="faq__mark faq__mark--q" aria-hidden="true">Q</span>
+              <span class="faq__text">体調がわるくなったら、日にちを変えられますか？</span>
+              <svg class="faq__star" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" focusable="false"><path d="M32 7 L39 23 L56 24.5 L43 36 L47 53 L32 44 L17 53 L21 36 L8 24.5 L25 23 Z" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/></svg>
+            </button>
+          </h3>
+          <div class="faq__panel" id="faq-a4" role="region" aria-labelledby="faq-q4">
+            <div class="faq__inner">
+              <span class="faq__mark faq__mark--a" aria-hidden="true">A</span>
+              <p>はい。前日までにご連絡いただければ、別の日にふりかえできます。当日の急な発熱なども、えんりょなくご相談ください。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 24 C 240 0, 480 48, 720 24 S 1200 0, 1440 24 V48 H0 Z" fill="#E4F6E7"/></svg>
+  </section>
+
+  <!-- 8. 予約フォーム（主役色 midori） -->
+  <section class="sec sec--midori" id="reserve" aria-labelledby="reserve-title">
+    <div class="container container--text">
+      <h2 class="heading heading--dot" id="reserve-title">
+        <svg class="heading__icon" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false" style="--side:#3FA34D;--front:#6BCB77"><use href="#s-block"/><text x="29" y="45" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#3E3A34">Y</text></svg>
+        <span class="heading__text">体験ワークショップを予約する</span>
+      </h2>
+      <p class="sec__lead">ご希望の日にちと人数を送ってください。2日以内に、空き状況をメールでお知らせします。</p>
+
+      <div class="form-panel">
+        <form class="form" id="reserve-form" novalidate>
+          <div class="field">
+            <label class="label" for="f-name">
+              <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-teddy"/></svg>
+              おなまえ（おうちの方）
+              <span class="req">ひっす</span>
+            </label>
+            <input class="input" id="f-name" name="name" type="text" autocomplete="name" placeholder="れい：やまだ はなこ" required aria-describedby="f-name-err">
+            <p class="error" id="f-name-err" hidden>おなまえを いれてね</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="f-date">
+                <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-star"/></svg>
+                日にち
+                <span class="req">ひっす</span>
+              </label>
+              <input class="input" id="f-date" name="date" type="date" required aria-describedby="f-date-err">
+              <p class="error" id="f-date-err" hidden>日にちを えらんでね</p>
+            </div>
+
+            <div class="field">
+              <label class="label" for="f-people">
+                <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false" style="--side:#3FA34D;--front:#6BCB77"><use href="#s-block"/></svg>
+                こどもの人数
+                <span class="req">ひっす</span>
+              </label>
+              <select class="input select" id="f-people" name="people" required aria-describedby="f-people-err">
+                <option value="">えらんでください</option>
+                <option value="1">1人</option>
+                <option value="2">2人</option>
+                <option value="3">3人</option>
+              </select>
+              <p class="error" id="f-people-err" hidden>人数を えらんでね</p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="f-msg">
+              <svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false" style="--body:#6BCB77;--tip:#3FA34D"><use href="#s-crayon"/></svg>
+              メッセージ
+            </label>
+            <textarea class="input textarea" id="f-msg" name="message" placeholder="れい：こどもの年齢、アレルギー、気になることなど"></textarea>
+          </div>
+
+          <button class="btn btn--primary form__submit" type="submit">この内容で予約する</button>
+          <p class="note form__note">※これはデモのフォームです。送信しても、実際には予約されません。</p>
+        </form>
+
+        <div class="thanks" id="thanks" hidden>
+          <div class="thanks__art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" focusable="false" style="transform:rotate(-5deg)"><use href="#s-star"/></svg>
+            <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" focusable="false"><use href="#s-balloon"/></svg>
+            <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false" style="transform:rotate(4deg)"><use href="#s-star"/></svg>
+          </div>
+          <h3 class="h3 thanks__title" id="thanks-title" tabindex="-1">ありがとう！</h3>
+          <p>ご予約のお申し込みを受けつけました。アトリエで会えるのを、たのしみに待っています。</p>
+          <button class="btn btn--secondary" type="button" id="thanks-back">フォームにもどる</button>
+        </div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 24 C 240 0, 480 48, 720 24 S 1200 0, 1440 24 V48 H0 Z" fill="#DFECFF"/></svg>
+  </section>
+
+</main>
+
+<!-- 9. フッター（ao-soft 地） -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <a class="logo" href="#top" aria-label="こどもの工作アトリエ ぺたぺた トップへ">
+      <span class="logo__blocks">
+        <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false" style="--side:#E5484D;--front:#FF6B6B"><use href="#s-block"/><text x="29" y="45" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#3E3A34">A</text></svg>
+        <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false" style="--side:#2F7FE0;--front:#4D96FF"><use href="#s-block"/><text x="29" y="45" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#3E3A34">R</text></svg>
+        <svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false" style="--side:#FFC93D;--front:#FFF5DC"><use href="#s-block"/><text x="29" y="45" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#3E3A34">T</text></svg>
+      </span>
+      <span class="logo__text logo__text--always">ぺたぺた</span>
+    </a>
+
+    <dl class="footer__info">
+      <div><dt>エリア</dt><dd>東京都内（駅から歩いてすぐ）</dd></div>
+      <div><dt>ひらいている日</dt><dd>火〜日 <span class="num">10:00</span>〜<span class="num">17:00</span>（月・祝はおやすみ）</dd></div>
+    </dl>
+
+    <nav aria-label="フッターメニュー">
+      <ul class="footer__nav">
+        <li><a href="#features">とくちょう</a></li>
+        <li><a href="#works">つくれるもの</a></li>
+        <li><a href="#schedule">スケジュール</a></li>
+        <li><a href="#faq">よくある質問</a></li>
+        <li><a href="#reserve">予約する</a></li>
+      </ul>
+    </nav>
+
+    <p class="copyright">© <span class="num">2026</span> こどもの工作アトリエ ぺたぺた</p>
+  </div>
+
+  <!-- 装飾モチーフ（4個） -->
+  <svg class="motif footer__m1 motif--d1" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:-5deg;--side:#2F7FE0;--front:#4D96FF"><use href="#s-block"/><text x="29" y="45" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#3E3A34">B</text></svg>
+  <svg class="motif footer__m2 motif--d2" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:3deg"><use href="#s-ball"/></svg>
+  <svg class="motif footer__m3 motif--d3" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:-2deg"><use href="#s-teddy"/></svg>
+  <svg class="motif footer__m4 motif--d4" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:6deg"><use href="#s-star"/></svg>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

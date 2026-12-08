@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>来店予約・おといあわせ｜こどもの工作アトリエ ぺたぺた</title>
+  <meta name="description" content="あそび場の来店予約とお問い合わせのフォームです。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="reserve.css">
+</head>
+<body>
+
+<!-- 共通シンボル（インラインSVG・DESIGN.md §6.2） -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <!-- 積み木（2段・文字なし） -->
+  <symbol id="s-blocks" viewBox="0 0 64 64">
+    <path d="M8 38 L14 32 H50 V52 L44 58 H8 Z" fill="#3FA34D" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="8" y="38" width="36" height="20" rx="5" fill="#6BCB77" stroke="#3E3A34" stroke-width="3"/>
+    <path d="M16 18 L22 12 H44 V30 L38 36 H16 Z" fill="#FFC93D" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="16" y="18" width="22" height="18" rx="5" fill="#FFF5DC" stroke="#3E3A34" stroke-width="3"/>
+  </symbol>
+  <!-- テディベア -->
+  <symbol id="s-teddy" viewBox="0 0 64 64">
+    <circle cx="16" cy="18" r="8" fill="#FFC93D" stroke="#3E3A34" stroke-width="3"/>
+    <circle cx="48" cy="18" r="8" fill="#FFC93D" stroke="#3E3A34" stroke-width="3"/>
+    <circle cx="32" cy="36" r="22" fill="#FFC93D" stroke="#3E3A34" stroke-width="3"/>
+    <ellipse cx="32" cy="43" rx="9" ry="7" fill="#FFF5DC" stroke="#3E3A34" stroke-width="3"/>
+    <circle cx="24" cy="32" r="2.5" fill="#3E3A34"/><circle cx="40" cy="32" r="2.5" fill="#3E3A34"/>
+    <path d="M29 44 Q32 47 35 44" fill="none" stroke="#3E3A34" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <!-- 風船 -->
+  <symbol id="s-balloon" viewBox="0 0 64 64">
+    <ellipse cx="32" cy="24" rx="16" ry="19" fill="#FF6B6B" stroke="#3E3A34" stroke-width="3"/>
+    <path d="M29 44 L32 42 L35 44 Z" fill="#E5484D" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M32 45 Q27 52 32 56 Q36 60 32 63" fill="none" stroke="#3E3A34" stroke-width="3" stroke-linecap="round"/>
+    <path d="M23 18 Q24 12 29 10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <!-- 星 -->
+  <symbol id="s-star" viewBox="0 0 64 64">
+    <path d="M32 7 L39 23 L56 24.5 L43 36 L47 53 L32 44 L17 53 L21 36 L8 24.5 L25 23 Z" fill="#FFC93D" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+  </symbol>
+  <!-- クレヨン（midori） -->
+  <symbol id="s-crayon" viewBox="0 0 64 64">
+    <g transform="rotate(-40 32 32)">
+      <path d="M8 26 H44 V38 H8 Q4 32 8 26 Z" fill="#6BCB77" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M44 26 L58 31 Q60 32 58 33 L44 38 Z" fill="#3FA34D" stroke="#3E3A34" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M18 26 V38 M34 26 V38" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </symbol>
+</svg>
+
+<main id="main">
+  <!-- セクションの主役色：midori ／ アクセント：midori・aka・kiiro の3色 -->
+  <section class="reserve" aria-labelledby="reserve-title">
+
+    <!-- 装飾モチーフ（左右の余白だけ・広い画面のみ表示・4個） -->
+    <svg class="motif reserve__m1" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:-5deg"><use href="#s-star"/></svg>
+    <svg class="motif reserve__m2" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:4deg"><use href="#s-crayon"/></svg>
+    <svg class="motif reserve__m3" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:-3deg"><use href="#s-balloon"/></svg>
+    <svg class="motif reserve__m4" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="--tilt:6deg"><use href="#s-blocks"/></svg>
+
+    <div class="reserve__inner">
+      <h2 class="heading" id="reserve-title">
+        <svg class="heading__icon" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false"><use href="#s-blocks"/></svg>
+        <span class="heading__text">来店予約・<wbr>おといあわせ</span>
+      </h2>
+      <p class="reserve__lead">あそび場に来たい日と、にんずうを おしえてください。ごしつもんだけでも だいじょうぶです。</p>
+
+      <!-- 入力画面 -->
+      <form class="form-panel" id="reserve-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="f-name">
+            <svg class="field__icon" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-teddy"/></svg>
+            <span>おなまえ</span>
+            <span class="req">ひっす</span>
+          </label>
+          <input class="field__control" id="f-name" name="name" type="text" autocomplete="name" placeholder="例：やまだ はなこ" required aria-describedby="f-name-error">
+          <p class="field__error" id="f-name-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="f-email">
+            <svg class="field__icon" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-balloon"/></svg>
+            <span>メールアドレス</span>
+            <span class="req">ひっす</span>
+          </label>
+          <input class="field__control" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="例：hanako@example.com" required aria-describedby="f-email-error">
+          <p class="field__error" id="f-email-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="f-date">
+            <svg class="field__icon" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-star"/></svg>
+            <span>ごきぼうの日にち</span>
+            <span class="req">ひっす</span>
+          </label>
+          <input class="field__control field__control--num" id="f-date" name="date" type="date" required aria-describedby="f-date-error">
+          <p class="field__error" id="f-date-error" aria-live="polite"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label class="field__label" for="f-kids">
+              <svg class="field__icon" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-blocks"/></svg>
+              <span>にんずう（こども）</span>
+              <span class="req">ひっす</span>
+            </label>
+            <select class="field__control field__control--select field__control--num" id="f-kids" name="kids" required aria-describedby="f-kids-error">
+              <option value="" selected>えらんでね</option>
+              <option value="1">1にん</option>
+              <option value="2">2にん</option>
+              <option value="3">3にん</option>
+              <option value="4">4にん</option>
+              <option value="5">5にん</option>
+            </select>
+            <p class="field__error" id="f-kids-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-adults">
+              <svg class="field__icon" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-blocks"/></svg>
+              <span>にんずう（おとな）</span>
+            </label>
+            <select class="field__control field__control--select field__control--num" id="f-adults" name="adults">
+              <option value="0" selected>0にん</option>
+              <option value="1">1にん</option>
+              <option value="2">2にん</option>
+              <option value="3">3にん</option>
+              <option value="4">4にん</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="f-message">
+            <svg class="field__icon" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true" focusable="false"><use href="#s-crayon"/></svg>
+            <span>メッセージ</span>
+          </label>
+          <textarea class="field__control field__control--area" id="f-message" name="message" rows="5" placeholder="例：はじめて来ます、など"></textarea>
+        </div>
+
+        <div class="form-panel__actions">
+          <button class="btn btn--primary btn--submit" type="submit">おくる</button>
+        </div>
+      </form>
+
+      <!-- 送信完了（ダミー：サーバーには送らない） -->
+      <div class="done" id="reserve-done" hidden>
+        <div class="done__art" aria-hidden="true">
+          <svg class="done__star" viewBox="0 0 64 64" width="56" height="56" focusable="false"><use href="#s-star"/></svg>
+          <svg class="done__balloon" viewBox="0 0 64 64" width="56" height="64" focusable="false"><use href="#s-balloon"/></svg>
+        </div>
+        <h2 class="done__title" id="done-title" tabindex="-1">ありがとう！</h2>
+        <p class="done__text">ないようを うけとりました。<br>あそびに来てね！</p>
+        <dl class="done__list">
+          <div class="done__row">
+            <dt>ごきぼうの日にち</dt>
+            <dd id="done-date"></dd>
+          </div>
+          <div class="done__row">
+            <dt>にんずう（こども）</dt>
+            <dd id="done-kids"></dd>
+          </div>
+          <div class="done__row">
+            <dt>にんずう（おとな）</dt>
+            <dd id="done-adults"></dd>
+          </div>
+        </dl>
+        <button class="btn btn--secondary" type="button" id="done-back">もどる</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="reserve.js"></script>
+</body>
+</html>
