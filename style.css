@@ -182,7 +182,7 @@ img, svg { display: block; }
   display: flex;
   align-items: center;
   gap: 12px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;        /* アイコンは常に左。文字だけ横で折り返す（§7.2） */
   font-size: 26px;
   font-weight: 900;
   line-height: 1.4;
@@ -193,6 +193,7 @@ img, svg { display: block; }
 .heading__icon { flex: none; width: 40px; height: 40px; }
 
 .heading__text {
+  min-width: 0;
   padding-bottom: 14px;
   background-repeat: no-repeat;
   background-position: left bottom;
@@ -546,7 +547,7 @@ img, svg { display: block; }
 
 /* スマホ：曜日ごとのカードに組み替え（横スクロールしない） */
 @media (max-width: 639px) {
-  .schedule { background: none; border: 0; border-radius: 0; overflow: visible; }
+  .schedule { background: none; border: 0; overflow: visible; }
   .schedule__table,
   .schedule__table tbody,
   .schedule__table tr,
@@ -798,6 +799,7 @@ img, svg { display: block; }
   text-align: center;
 }
 .thanks[hidden] { display: none; }
+.thanks p { text-align: left; }   /* 3行以上の段落は左揃え（§3.4） */
 .thanks__art { display: flex; align-items: flex-end; gap: var(--s3); }
 .thanks__title { font-size: 26px; }
 @media (min-width: 640px) { .thanks__title { font-size: 32px; } }
